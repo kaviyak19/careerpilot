@@ -6,6 +6,8 @@ from db import (
     update_application, delete_application, add_round, get_rounds,
     get_status_counts, get_round_counts,
 )
+from skills import compare_skills
+
 create_tables()
 
 STATUSES = ["Applied", "Interview", "Offer", "Rejected"]
@@ -108,3 +110,26 @@ with tab_rounds:
         )
     else:
         st.info("No rounds added for this application yet.")
+
+# ---------- Job match ----------
+st.subheader("Job description match")
+
+my_skills = st.text_input(
+    "Your skills (separate with commas)",
+    value="python, java, sql, git",
+)
+job_description = st.text_area("Paste a job description here")
+
+if st.button("Compare"):
+    if job_description.strip():
+        matched, missing = compare_skills(job_description, my_skills)
+        total_required = len(matched) + len(missing)
+        if total_required == 0:
+            st.warning("No known skills found in this description.")
+        else:
+            score = round(len(matched) / total_required * 100)
+            st.metric("Match score", f"{score}%")
+            st.success("You have: " + (", ".join(matched) or "none"))
+            st.error("To prepare: " + (", ".join(missing) or "nothing, great!"))
+    else:
+        st.error("Please paste a job description.") 
