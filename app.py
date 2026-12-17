@@ -7,6 +7,7 @@ from db import (
     get_status_counts, get_round_counts,
 )
 from skills import compare_skills
+from ai import explain_gaps
 
 create_tables()
 
@@ -131,5 +132,8 @@ if st.button("Compare"):
             st.metric("Match score", f"{score}%")
             st.success("You have: " + (", ".join(matched) or "none"))
             st.error("To prepare: " + (", ".join(missing) or "nothing, great!"))
+            if missing:
+                with st.spinner("AI is preparing your tips..."):
+                    st.write(explain_gaps(job_description, my_skills, missing))
     else:
-        st.error("Please paste a job description.") 
+        st.error("Please paste a job description.")
