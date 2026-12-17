@@ -82,3 +82,20 @@ def get_rounds(application_id):
     ).fetchall()
     conn.close()
     return rows
+
+
+def get_status_counts():
+    conn = get_connection()
+    rows = conn.execute(
+        "SELECT status, COUNT(*) FROM applications GROUP BY status"
+    ).fetchall()
+    conn.close()
+    return dict(rows)
+
+def get_round_counts():
+    conn = get_connection()
+    rows = conn.execute(
+        "SELECT result, COUNT(*) FROM rounds GROUP BY result"
+    ).fetchall()
+    conn.close()
+    return dict(rows)

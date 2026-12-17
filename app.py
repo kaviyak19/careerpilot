@@ -4,8 +4,8 @@ from datetime import date
 from db import (
     create_tables, add_application, get_applications,
     update_application, delete_application, add_round, get_rounds,
+    get_status_counts, get_round_counts,
 )
-
 create_tables()
 
 STATUSES = ["Applied", "Interview", "Offer", "Rejected"]
@@ -41,6 +41,25 @@ if not rows:
 
 df = pd.DataFrame(rows, columns=["ID", "Company", "Role", "Date Applied", "Status", "Notes"])
 st.dataframe(df, use_container_width=True)
+
+# ---------- Dashboard ----------
+st.subheader("Dashboard")
+
+total = len(rows)
+status_counts = get_status_counts()
+round_counts = get_round_counts()
+
+responded = total - status_counts.get("Applied", 0)
+response_rate = round(responded / total * 100)
+
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Applications", total)
+c2.metric("Interviews", status_counts.get("Interview", 0))
+c3.metric("Rounds cleared", round_counts.get("Cleared", 0))
+c4.metric("Response rate", f"{response_rate}%")
+
+st.write("Applications by status")
+st.bar_chart(pd.Series(status_counts))
 
 # ---------- Manage one application ----------
 st.subheader("Manage an application")
