@@ -20,7 +20,7 @@ Python, Streamlit, SQLite, pandas, Google Gemini API
 4. Run: `streamlit run app.py`
 
 ## Screenshots
-![App screenshot](Screenshots/Desktop.png)
+![Dashboard](Screenshots/dashboard.png)
 
 ## Why I built it
 I built CareerPilot while preparing for my own job interviews, because I was
